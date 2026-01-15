@@ -3,7 +3,7 @@ import 'package:image_picker/image_picker.dart';
 
 import 'package:provider/provider.dart';
 import '../WorkoutSession/WorkoutSessionProvider.dart';
-import '../Screens/WeightLifting.dart';
+import 'WeightLifting.dart';
 import '../NewScreens/GoodJob.dart';
 import '../models/intensity_level.dart';
 
@@ -109,9 +109,9 @@ class _SaveWorkoutState extends State<SaveWorkout> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _buildPrivacyOption('Public', 'assets/images/globe.png'),
-            _buildPrivacyOption('Private', 'assets/images/Lock.png'),
-            _buildPrivacyOption('Friends Only', 'assets/images/socialicon.png'),
+            _buildPrivacyOption('Public', 'images/globe.png'),
+            _buildPrivacyOption('Private', 'images/Lock.png'),
+            _buildPrivacyOption('Friends Only', 'images/socialicon.png'),
           ],
         ),
       ),
@@ -193,7 +193,7 @@ class _SaveWorkoutState extends State<SaveWorkout> {
                 child: Row(
                   children: [
                     Image.asset(
-                      'assets/images/camera.png',
+                      'images/camera.png',
                       width: 24,
                       height: 24,
                       color: Colors.black,
@@ -228,7 +228,7 @@ class _SaveWorkoutState extends State<SaveWorkout> {
                 child: Row(
                   children: [
                     Image.asset(
-                      'assets/images/addphoto.png',
+                      'images/addphoto.png',
                       width: 24,
                       height: 24,
                       color: Colors.black,
@@ -344,7 +344,7 @@ class _SaveWorkoutState extends State<SaveWorkout> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Image.asset(
-                            'assets/images/trashcan.png',
+                            'images/trashcan.png',
                             width: 15,
                             height: 15,
                             color: Color(0xFFFF3B30),
@@ -390,7 +390,7 @@ class _SaveWorkoutState extends State<SaveWorkout> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Image.asset(
-                            'assets/images/CLOSEicon.png',
+                            'images/CLOSEicon.png',
                             width: 15,
                             height: 15,
                             color: Color(0xFFBDBDBD),
@@ -467,7 +467,7 @@ class _SaveWorkoutState extends State<SaveWorkout> {
       body: Container(
         decoration: BoxDecoration(
           image: DecorationImage(
-            image: AssetImage('assets/images/background4.jpg'),
+            image: AssetImage('images/background4.jpg'),
             fit: BoxFit.cover,
           ),
         ),
@@ -674,12 +674,12 @@ class _SaveWorkoutState extends State<SaveWorkout> {
                                           Image.asset(
                                             _selectedPrivacy.toLowerCase() ==
                                                     'public'
-                                                ? 'assets/images/globe.png'
+                                                ? 'images/globe.png'
                                                 : _selectedPrivacy
                                                             .toLowerCase() ==
                                                         'private'
-                                                    ? 'assets/images/Lock.png'
-                                                    : 'assets/images/socialicon.png',
+                                                    ? 'images/Lock.png'
+                                                    : 'images/socialicon.png',
                                             width: 20,
                                             height: 20,
                                             color: Colors.black,
@@ -731,7 +731,7 @@ class _SaveWorkoutState extends State<SaveWorkout> {
                                               CrossAxisAlignment.center,
                                           children: [
                                             Image.asset(
-                                              'assets/images/AddPhoto.png',
+                                              'images/AddPhoto.png',
                                               width: 50,
                                               height: 50,
                                               color: Color(0xFF333333),
@@ -799,7 +799,7 @@ class _SaveWorkoutState extends State<SaveWorkout> {
                                                       MainAxisAlignment.center,
                                                   children: [
                                                     Image.asset(
-                                                      'assets/images/trashcan.png',
+                                                      'images/trashcan.png',
                                                       width: 20,
                                                       height: 20,
                                                       color: Color(0xFFFF4D4F),
@@ -930,7 +930,7 @@ class _SaveWorkoutState extends State<SaveWorkout> {
                                                       MainAxisSize.min,
                                                   children: [
                                                     Image.asset(
-                                                      'assets/images/finish.png',
+                                                      'images/finish.png',
                                                       width: 20,
                                                       height: 20,
                                                       color: Colors.white,

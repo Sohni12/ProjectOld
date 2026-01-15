@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:provider/provider.dart';
+import '../../WorkoutSession/WorkoutSessionProvider.dart';
+import '../../widgets/WorkoutSessionBanner.dart';
 import 'Memories.dart';
 import '../../NewScreens/ChooseWorkout.dart';
 import '../../NewScreens/Coach.dart';
@@ -1515,7 +1518,7 @@ class _CodiaPageState extends State<CodiaPage> {
       color: Color(0xFFDADADA),
       child: Center(
         child: Image.asset(
-          'assets/images/meal1.png',
+          'images/meal1.png',
           width: 28,
           height: 28,
         ),
@@ -1827,7 +1830,7 @@ class _CodiaPageState extends State<CodiaPage> {
                       Row(
                         children: [
                           Image.asset(
-                            'assets/images/energy.png',
+                            'images/energy.png',
                             width: 18.83,
                             height: 18.83,
                           ),
@@ -1849,7 +1852,7 @@ class _CodiaPageState extends State<CodiaPage> {
                       Row(
                         children: [
                           Image.asset(
-                            'assets/images/steak.png',
+                            'images/steak.png',
                             width: 14,
                             height: 14,
                           ),
@@ -1865,7 +1868,7 @@ class _CodiaPageState extends State<CodiaPage> {
                           ),
                           SizedBox(width: 24.2),
                           Image.asset(
-                            'assets/images/avocado.png',
+                            'images/avocado.png',
                             width: 14,
                             height: 14,
                           ),
@@ -1881,7 +1884,7 @@ class _CodiaPageState extends State<CodiaPage> {
                           ),
                           SizedBox(width: 24.2),
                           Image.asset(
-                            'assets/images/carbicon.png',
+                            'images/carbicon.png',
                             width: 14,
                             height: 14,
                           ),
@@ -1945,6 +1948,25 @@ class _CodiaPageState extends State<CodiaPage> {
             0.0;
     if (pace <= 0) return '--';
     return pace.toStringAsFixed(1);
+  }
+
+  // Helper method to format intensity for custom exercise cards
+  String _formatIntensityForCard(Map<String, dynamic> wk) {
+    final dynamic intensityLevel = wk['intensityLevel'];
+    if (intensityLevel == null) return '—/6';
+    
+    int intensityIndex = 0;
+    if (intensityLevel is int) {
+      intensityIndex = intensityLevel;
+    } else if (intensityLevel is String) {
+      intensityIndex = int.tryParse(intensityLevel) ?? 0;
+    } else if (intensityLevel is double) {
+      intensityIndex = intensityLevel.toInt();
+    }
+    
+    // Ensure index is within valid range (0-5 for 6 levels)
+    intensityIndex = intensityIndex.clamp(0, 5);
+    return '${intensityIndex + 1}/6';
   }
 
   // Workout card renderer (icon + calories + metrics row)
@@ -2020,7 +2042,12 @@ class _CodiaPageState extends State<CodiaPage> {
                                 .toLowerCase() ==
                             'running')
                         ? 'images/Shoe.png'
-                        : 'images/dumbbell.png',
+                        : ((wk['workoutType'] ?? wk['subtype'] ?? '')
+                                    .toString()
+                                    .toLowerCase() ==
+                                'custom')
+                            ? 'assets/images/add.png'
+                            : 'images/dumbbell.png',
                     width: 36,
                     height: 36,
                     fit: BoxFit.contain,
@@ -2100,62 +2127,105 @@ class _CodiaPageState extends State<CodiaPage> {
                         alignment: Alignment.centerLeft,
                         child: Row(
                           children: [
-                            Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Image.asset('images/timeicon.png',
-                                    width: 14, height: 14),
-                                const SizedBox(width: 7.7),
-                                Text(
-                                  durationStr,
-                                  style: const TextStyle(
-                                    fontSize: 14,
-                                    color: Colors.black,
-                                    decoration: TextDecoration.none,
+                            // For custom exercises, show Time and Intensity instead of duration/distance/pace
+                            if ((wk['workoutType'] ?? wk['subtype'] ?? '').toString().toLowerCase() == 'custom') ...[
+                              Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Image.asset('assets/images/Stopwatch.png',
+                                      width: 14, height: 14),
+                                  const SizedBox(width: 7.7),
+                                  Text(
+                                    durationStr,
+                                    style: const TextStyle(
+                                      fontSize: 14,
+                                      color: Colors.black,
+                                      decoration: TextDecoration.none,
+                                    ),
+                                    softWrap: false,
+                                    overflow: TextOverflow.fade,
                                   ),
-                                  softWrap: false,
-                                  overflow: TextOverflow.fade,
-                                ),
-                              ],
-                            ),
-                            const SizedBox(width: 24.2),
-                            Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Image.asset('images/Distance.png',
-                                    width: 14, height: 14),
-                                const SizedBox(width: 7.7),
-                                Text(
-                                  distanceStr,
-                                  style: const TextStyle(
-                                    fontSize: 14,
-                                    color: Colors.black,
-                                    decoration: TextDecoration.none,
+                                ],
+                              ),
+                              const SizedBox(width: 24.2),
+                              Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Image.asset('assets/images/intensity.png',
+                                      width: 14, height: 14),
+                                  const SizedBox(width: 7.7),
+                                  Text(
+                                    _formatIntensityForCard(wk),
+                                    style: const TextStyle(
+                                      fontSize: 14,
+                                      color: Colors.black,
+                                      decoration: TextDecoration.none,
+                                    ),
+                                    softWrap: false,
+                                    overflow: TextOverflow.fade,
+                                    maxLines: 1,
                                   ),
-                                  softWrap: false,
-                                  overflow: TextOverflow.fade,
-                                ),
-                              ],
-                            ),
-                            const SizedBox(width: 24.2),
-                            Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Image.asset('images/speedicon.png',
-                                    width: 14, height: 14),
-                                const SizedBox(width: 7.7),
-                                Text(
-                                  paceStr,
-                                  style: const TextStyle(
-                                    fontSize: 14,
-                                    color: Colors.black,
-                                    decoration: TextDecoration.none,
+                                ],
+                              ),
+                            ] else ...[
+                              // Regular workout metrics (duration, distance, pace)
+                              Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Image.asset('images/timeicon.png',
+                                      width: 14, height: 14),
+                                  const SizedBox(width: 7.7),
+                                  Text(
+                                    durationStr,
+                                    style: const TextStyle(
+                                      fontSize: 14,
+                                      color: Colors.black,
+                                      decoration: TextDecoration.none,
+                                    ),
+                                    softWrap: false,
+                                    overflow: TextOverflow.fade,
                                   ),
-                                  softWrap: false,
-                                  overflow: TextOverflow.fade,
-                                ),
-                              ],
-                            ),
+                                ],
+                              ),
+                              const SizedBox(width: 24.2),
+                              Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Image.asset('images/Distance.png',
+                                      width: 14, height: 14),
+                                  const SizedBox(width: 7.7),
+                                  Text(
+                                    distanceStr,
+                                    style: const TextStyle(
+                                      fontSize: 14,
+                                      color: Colors.black,
+                                      decoration: TextDecoration.none,
+                                    ),
+                                    softWrap: false,
+                                    overflow: TextOverflow.fade,
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(width: 24.2),
+                              Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Image.asset('images/speedicon.png',
+                                      width: 14, height: 14),
+                                  const SizedBox(width: 7.7),
+                                  Text(
+                                    paceStr,
+                                    style: const TextStyle(
+                                      fontSize: 14,
+                                      color: Colors.black,
+                                      decoration: TextDecoration.none,
+                                    ),
+                                    softWrap: false,
+                                    overflow: TextOverflow.fade,
+                                  ),
+                                ],
+                              ),
+                            ],
                           ],
                         ),
                       ),
@@ -2263,98 +2333,207 @@ class _CodiaPageState extends State<CodiaPage> {
 
     final statusBarHeight = MediaQuery.of(context).padding.top;
 
+    final hasActive = context.select<WorkoutSessionProvider, bool>((p) => p.isActive);
+
     return Scaffold(
-      // Ensure the entire screen is filled with the background color
-      backgroundColor:
-          Color(0xFFF5F5F5), // Light background color to match the app's theme
+      backgroundColor: Color(0xFFF5F5F5),
       body: Stack(
         children: [
-          // Background and scrollable content
-          Container(
-            // Ensure the container fills the entire screen
-            width: MediaQuery.of(context).size.width,
-            height: MediaQuery.of(context).size.height,
-            decoration: BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage('assets/images/background4.jpg'),
-                fit: BoxFit.cover,
-              ),
+          SingleChildScrollView(
+            padding: EdgeInsets.only(
+              bottom: hasActive ? (WorkoutSessionBanner.kHeight + 12) : 0,
             ),
-            child: SingleChildScrollView(
-              // Ensure the scrollable content fills the available space
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Add padding for status bar
-                  SizedBox(height: statusBarHeight),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Add padding for status bar
+                SizedBox(height: statusBarHeight),
 
-                  // Header with Fitly title and icons
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 29, vertical: 16),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        // Calendar icon
-                        GestureDetector(
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => const MemoriesScreen(),
+                // Header with Fitly title and icons
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 29, vertical: 16),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      // Calendar icon
+                      GestureDetector(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const MemoriesScreen(),
+                            ),
+                          );
+                        },
+                        child: Container(
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 26, vertical: 8),
+                          width: 70,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(20),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.1),
+                                blurRadius: 4,
+                                offset: Offset(0, 2),
                               ),
-                            );
-                          },
-                          child: Container(
-                            padding: EdgeInsets.symmetric(
-                                horizontal: 26, vertical: 8),
-                            width: 70,
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(20),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withOpacity(0.1),
-                                  blurRadius: 4,
-                                  offset: Offset(0, 2),
+                            ],
+                          ),
+                          child: Image.asset(
+                            'assets/images/calendar.png',
+                            width: 19.4,
+                            height: 19.4,
+                          ),
+                        ),
+                      ),
+
+                      // Fitly title
+                      Text(
+                        'Fitly',
+                        style: TextStyle(
+                          fontSize: 34.56,
+                          fontWeight: FontWeight.bold,
+                          fontFamily: 'SF Pro Display',
+                          color: Colors.black,
+                          decoration: TextDecoration.none,
+                        ),
+                      ),
+
+                      // Streak icon with count
+                      GestureDetector(
+                        onTap: () async {
+                          // Show streak popup
+                          _showStreakPopup();
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(vertical: 8),
+                          width: 70, // Fixed width
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(20),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.1),
+                                blurRadius: 4,
+                                offset: Offset(0, 2),
+                              ),
+                            ],
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Image.asset(
+                                'assets/images/streak0.png',
+                                width: 19.4,
+                                height: 19.4,
+                                color: streakCount > 0
+                                    ? Color(0xFFFF9801)
+                                    : null, // Orange for active streak
+                              ),
+                              const SizedBox(width: 4),
+                              Text(
+                                streakCount > 0 ? '1' : '0',
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w500,
+                                  color: Colors.black,
+                                  decoration: TextDecoration.none,
                                 ),
-                              ],
-                            ),
-                            child: Image.asset(
-                              'assets/images/calendar.png',
-                              width: 19.4,
-                              height: 19.4,
-                            ),
+                              ),
+                            ],
                           ),
                         ),
+                      ),
+                    ],
+                  ),
+                ),
 
-                        // Fitly title
-                        Text(
-                          'Fitly',
-                          style: TextStyle(
-                            fontSize: 34.56,
-                            fontWeight: FontWeight.bold,
-                            fontFamily: 'SF Pro Display',
-                            color: Colors.black,
-                            decoration: TextDecoration.none,
+                // Today text
+                Padding(
+                  padding:
+                      const EdgeInsets.only(left: 29, top: 8, bottom: 16),
+                  child: Text(
+                    'Today',
+                    style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                      fontFamily: 'SF Pro Display',
+                      color: Colors.black,
+                      decoration: TextDecoration.none,
+                    ),
+                  ),
+                ),
+
+                // Flippable Calorie/Activity card
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 29),
+                  child: FlipCard(
+                    frontSide: _buildCalorieCard(),
+                    backSide: HomeCard2(),
+                    onFlip: () {
+                      setState(() {
+                        _showFrontCard = !_showFrontCard;
+                      });
+                    },
+                  ),
+                ),
+
+                // Pagination dots
+                Center(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Container(
+                          width: 8,
+                          height: 8,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: _showFrontCard
+                                ? Colors.black
+                                : Color(0xFFDADADA),
                           ),
                         ),
+                        SizedBox(width: 8),
+                        Container(
+                          width: 8,
+                          height: 8,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: _showFrontCard
+                                ? Color(0xFFDADADA)
+                                : Colors.black,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
 
-                        // Streak icon with count
-                        GestureDetector(
-                          onTap: () async {
-                            // Show streak popup
-                            _showStreakPopup();
+                // Snap Meal and Coach buttons
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 29),
+                  child: Row(
+                    children: [
+                      // Snap Meal button
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () {
+                            // Navigate to SnapFood screen
+                            _navigateToSnapFood();
                           },
                           child: Container(
-                            padding: const EdgeInsets.symmetric(vertical: 8),
-                            width: 70, // Fixed width
+                            padding: EdgeInsets.symmetric(vertical: 12),
                             decoration: BoxDecoration(
                               color: Colors.white,
-                              borderRadius: BorderRadius.circular(20),
+                              borderRadius: BorderRadius.circular(12),
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.black.withOpacity(0.1),
+                                  color: Colors.black.withOpacity(0.05),
                                   blurRadius: 4,
                                   offset: Offset(0, 2),
                                 ),
@@ -2362,19 +2541,15 @@ class _CodiaPageState extends State<CodiaPage> {
                             ),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
-                              mainAxisSize: MainAxisSize.min,
                               children: [
                                 Image.asset(
-                                  'assets/images/streak0.png',
-                                  width: 19.4,
-                                  height: 19.4,
-                                  color: streakCount > 0
-                                      ? Color(0xFFFF9801)
-                                      : null, // Orange for active streak
+                                  'assets/images/camera.png',
+                                  width: 24,
+                                  height: 24,
                                 ),
-                                const SizedBox(width: 4),
+                                SizedBox(width: 14),
                                 Text(
-                                  streakCount > 0 ? '1' : '0',
+                                  'Snap Meal',
                                   style: TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w500,
@@ -2386,237 +2561,140 @@ class _CodiaPageState extends State<CodiaPage> {
                             ),
                           ),
                         ),
-                      ],
-                    ),
-                  ),
-
-                  // Today text
-                  Padding(
-                    padding:
-                        const EdgeInsets.only(left: 29, top: 8, bottom: 16),
-                    child: Text(
-                      'Today',
-                      style: TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                        fontFamily: 'SF Pro Display',
-                        color: Colors.black,
-                        decoration: TextDecoration.none,
                       ),
-                    ),
-                  ),
 
-                  // Flippable Calorie/Activity card
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 29),
-                    child: FlipCard(
-                      frontSide: _buildCalorieCard(),
-                      backSide: HomeCard2(),
-                      onFlip: () {
-                        setState(() {
-                          _showFrontCard = !_showFrontCard;
-                        });
-                      },
-                    ),
-                  ),
+                      SizedBox(width: 22),
 
-                  // Pagination dots
-                  Center(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(
-                            width: 8,
-                            height: 8,
+                      // Coach button
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () {
+                            _navigateToCoach();
+                          },
+                          child: Container(
+                            padding: EdgeInsets.symmetric(vertical: 12),
                             decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: _showFrontCard
-                                  ? Colors.black
-                                  : Color(0xFFDADADA),
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(12),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withOpacity(0.05),
+                                  blurRadius: 4,
+                                  offset: Offset(0, 2),
+                                ),
+                              ],
                             ),
-                          ),
-                          SizedBox(width: 8),
-                          Container(
-                            width: 8,
-                            height: 8,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: _showFrontCard
-                                  ? Color(0xFFDADADA)
-                                  : Colors.black,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-
-                  // Snap Meal and Coach buttons
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 29),
-                    child: Row(
-                      children: [
-                        // Snap Meal button
-                        Expanded(
-                          child: GestureDetector(
-                            onTap: () {
-                              // Navigate to SnapFood screen
-                              _navigateToSnapFood();
-                            },
-                            child: Container(
-                              padding: EdgeInsets.symmetric(vertical: 12),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(12),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.black.withOpacity(0.05),
-                                    blurRadius: 4,
-                                    offset: Offset(0, 2),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Image.asset(
+                                  'assets/images/coach.png',
+                                  width: 24,
+                                  height: 24,
+                                ),
+                                SizedBox(width: 14),
+                                Text(
+                                  'Coach',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w500,
+                                    color: Colors.black,
+                                    decoration: TextDecoration.none,
                                   ),
-                                ],
-                              ),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Image.asset(
-                                    'assets/images/camera.png',
-                                    width: 24,
-                                    height: 24,
-                                  ),
-                                  SizedBox(width: 14),
-                                  Text(
-                                    'Snap Meal',
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w500,
-                                      color: Colors.black,
-                                      decoration: TextDecoration.none,
-                                    ),
-                                  ),
-                                ],
-                              ),
+                                ),
+                              ],
                             ),
                           ),
                         ),
-
-                        SizedBox(width: 22),
-
-                        // Coach button
-                        Expanded(
-                          child: GestureDetector(
-                            onTap: () {
-                              _navigateToCoach();
-                            },
-                            child: Container(
-                              padding: EdgeInsets.symmetric(vertical: 12),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(12),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.black.withOpacity(0.05),
-                                    blurRadius: 4,
-                                    offset: Offset(0, 2),
-                                  ),
-                                ],
-                              ),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Image.asset(
-                                    'assets/images/coach.png',
-                                    width: 24,
-                                    height: 24,
-                                  ),
-                                  SizedBox(width: 14),
-                                  Text(
-                                    'Coach',
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w500,
-                                      color: Colors.black,
-                                      decoration: TextDecoration.none,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  // Recent Activity section
-                  Padding(
-                    padding:
-                        const EdgeInsets.only(left: 29, top: 24, bottom: 16),
-                    child: Text(
-                      'Recent Activity',
-                      style: TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                        fontFamily: 'SF Pro Display',
-                        color: Colors.black,
-                        decoration: TextDecoration.none,
                       ),
-                    ),
-                  ),
-
-                  // Dynamic food cards
-                  ..._buildDynamicFoodCards(),
-
-                  // Add padding at the bottom to ensure content doesn't get cut off by the nav bar
-                  SizedBox(height: 90),
-                ],
-              ),
-            ),
-          ),
-
-          // Fixed bottom navigation bar
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            height: 90, // Increased from 60px to 90px
-            child: Container(
-              decoration: BoxDecoration(
-                color: Colors.white,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.1),
-                    blurRadius: 10,
-                    offset: Offset(0, -2),
-                  ),
-                ],
-              ),
-              child: Padding(
-                padding: const EdgeInsets.only(top: 0),
-                child: Transform.translate(
-                  offset: Offset(0, -5),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      _buildNavItem('Home', 'assets/images/home.png',
-                          _selectedIndex == 0, 0),
-                      _buildNavItem('Social', 'assets/images/socialicon.png',
-                          _selectedIndex == 1, 1),
-                      _buildNavItem('Nutrition', 'assets/images/nutrition.png',
-                          _selectedIndex == 2, 2),
-                      _buildNavItem('Workout', 'assets/images/dumbbell.png',
-                          _selectedIndex == 3, 3),
-                      _buildNavItem('Profile', 'assets/images/profile.png',
-                          _selectedIndex == 4, 4),
                     ],
                   ),
                 ),
-              ),
+
+                // Recent Activity section
+                Padding(
+                  padding:
+                      const EdgeInsets.only(left: 29, top: 24, bottom: 16),
+                  child: Text(
+                    'Recent Activity',
+                    style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                      fontFamily: 'SF Pro Display',
+                      color: Colors.black,
+                      decoration: TextDecoration.none,
+                    ),
+                  ),
+                ),
+
+                // Dynamic food cards
+                ..._buildDynamicFoodCards(),
+
+                // Add padding at the bottom to ensure content doesn't get cut off by the nav bar
+                SizedBox(height: 90),
+              ],
             ),
           ),
+          // Banner is mounted via bottomSheet only
         ],
+      ),
+      bottomNavigationBar: Builder(
+        builder: (context) {
+          final hasActive = context.select<WorkoutSessionProvider, bool>((p) => p.isActive);
+          return Container(
+            height: kAppBottomNavHeight,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              boxShadow: hasActive
+                  ? const []
+                  : [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.1),
+                        blurRadius: 10,
+                        offset: Offset(0, -2),
+                      ),
+                    ],
+              // Do not add a top border when hasActive is true
+            ),
+            child: Padding(
+              padding: const EdgeInsets.only(top: 0),
+              child: Transform.translate(
+                offset: Offset(0, -5),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    _buildNavItem('Home', 'assets/images/home.png', _selectedIndex == 0, 0),
+                    _buildNavItem('Social', 'assets/images/socialicon.png', _selectedIndex == 1, 1),
+                    _buildNavItem('Nutrition', 'assets/images/nutrition.png', _selectedIndex == 2, 2),
+                    _buildNavItem('Workout', 'assets/images/dumbbell.png', _selectedIndex == 3, 3),
+                    _buildNavItem('Profile', 'assets/images/profile.png', _selectedIndex == 4, 4),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+      bottomSheet: Consumer<WorkoutSessionProvider>(
+        builder: (context, session, _) {
+          if (!session.isActive) return const SizedBox.shrink();
+          return SafeArea(
+            top: false,
+            bottom: false,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: const [
+                WorkoutSessionBanner(disableInnerCard: true),
+                SizedBox(
+                  height: 0.5,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(color: Color(0x1A000000)),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }

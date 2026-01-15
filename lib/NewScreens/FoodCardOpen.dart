@@ -3198,7 +3198,7 @@ class _FoodCardOpenState extends State<FoodCardOpen>
                                           ),
                                           child: Center(
                                             child: Image.asset(
-                                              'assets/images/plus.png',
+                                              'assets/images/add.png',
                                               width: 24,
                                               height: 24,
                                               color: Colors.black,
@@ -4305,12 +4305,12 @@ class _FoodCardOpenState extends State<FoodCardOpen>
                     // Add icon overlay
                     Padding(
                       padding: const EdgeInsets.only(top: 20.0),
-                      child: Image.asset(
-                        'assets/images/add.png',
-                        width: 29.0,
-                        height: 29.0,
-                        color: Colors.black, // Always black, even in edit mode
-                      ),
+                                          child: Image.asset(
+                      'assets/images/add.png',
+                      width: 29.0,
+                      height: 29.0,
+                      color: Colors.black, // Always black, even in edit mode
+                    ),
                     ),
                   ],
                 ),

@@ -410,9 +410,9 @@ class _RunCardOpenState extends State<RunCardOpen>
       // Use shared helper for consistent computation
       final int computedKcal = RunCalories.compute(
         weightKg: w,
-        distanceMeters: d * 1000, // convert km to meters
-        durationSeconds: t * 60,   // convert minutes to seconds
-        gender: null, // not used in current MET calc
+        distanceKm: d, // d is already in km
+        minutes: t.toInt(),     // t is already in minutes
+        
       );
       
       setState(() => _caloriesKcal = computedKcal.toDouble());

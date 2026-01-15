@@ -427,7 +427,7 @@ class _CoachScreenState extends State<CoachScreen>
         body: Container(
           decoration: BoxDecoration(
             image: DecorationImage(
-              image: AssetImage('assets/images/background4.jpg'),
+              image: AssetImage('images/background4.jpg'),
               fit: BoxFit.cover,
             ),
           ),
@@ -466,7 +466,7 @@ class _CoachScreenState extends State<CoachScreen>
 
                               // Coach image
                               Image.asset(
-                                'assets/images/coachpfp.png',
+                                'images/coachpfp.png',
                                 width: 68,
                                 height: 68,
                               ),
@@ -723,7 +723,7 @@ class _CoachScreenState extends State<CoachScreen>
                               width: 26,
                               height: 26,
                               child: Image.asset(
-                                'assets/images/send.png',
+                                'images/send.png',
                                 width: 26,
                                 height: 26,
                               ),

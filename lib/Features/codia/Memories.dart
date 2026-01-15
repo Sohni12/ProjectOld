@@ -40,7 +40,7 @@ class _MemoriesScreenState extends State<MemoriesScreen> {
       body: Container(
         decoration: BoxDecoration(
           image: DecorationImage(
-            image: AssetImage('assets/images/background4.jpg'),
+            image: AssetImage('images/background4.jpg'),
             fit: BoxFit.cover,
           ),
         ),

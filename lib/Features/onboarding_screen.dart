@@ -95,7 +95,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                         scale: 1.3, // 30% zoom
                                         child: Center(
                                           child: Image.asset(
-                                            'assets/images/transformation2.jpg',
+                                            'images/transformation2.jpg',
                                             fit: BoxFit.cover,
                                             width: constraints.maxWidth,
                                             height: constraints.maxHeight,
@@ -112,12 +112,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   builder: (context, constraints) {
                                     return Image.asset(
                                       pageIndex == 1
-                                          ? 'assets/images/foodstart.png'
+                                          ? 'images/foodstart.png'
                                           : pageIndex == 2
-                                              ? 'assets/images/tracker.png'
+                                              ? 'images/tracker.png'
                                               : pageIndex == 3
-                                                  ? 'assets/images/exercise.png'
-                                                  : 'assets/images/socialapp.png',
+                                                  ? 'images/exercise.png'
+                                                  : 'images/socialapp.png',
                                       fit: BoxFit.cover,
                                       width: constraints.maxWidth,
                                       height: constraints.maxHeight,

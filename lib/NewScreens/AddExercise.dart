@@ -94,7 +94,7 @@ class _CodiaPage extends State<CodiaPage> {
               top: 0,
               height: 852,
               child: Image.asset(
-                'assets/images/background4.jpg',
+                'images/background4.jpg',
                 width: 393,
                 height: 852,
                 fit: BoxFit.cover,
@@ -168,7 +168,7 @@ class _CodiaPage extends State<CodiaPage> {
                     children: [
                       SizedBox(width: 12),
                       Image.asset(
-                        'assets/images/Search.png',
+                        'images/Search.png',
                         width: 18,
                         height: 18,
                         fit: BoxFit.cover,
@@ -414,7 +414,7 @@ class _CodiaPage extends State<CodiaPage> {
                               ),
                               child: Center(
                                 child: Image.asset(
-                                  'assets/images/dumbbell.png',
+                                  'images/dumbbell.png',
                                   width: 24,
                                   height: 24,
                                   color: isSelected
@@ -448,7 +448,7 @@ class _CodiaPage extends State<CodiaPage> {
                                         Padding(
                                           padding: EdgeInsets.only(left: 4),
                                           child: Image.asset(
-                                            'assets/images/bookmarkfilled.png',
+                                            'images/bookmarkfilled.png',
                                             width: 16,
                                             height: 16,
                                             color: isSelected ? Colors.white : Color(0xFFFFC300),
@@ -486,7 +486,7 @@ class _CodiaPage extends State<CodiaPage> {
                                 _loadFavorites();
                               },
                               child: Image.asset(
-                                'assets/images/CircleMenu.png',
+                                'images/CircleMenu.png',
                                 width: 18,
                                 height: 18,
                                 color: isSelected ? Colors.white : null,

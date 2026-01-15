@@ -84,7 +84,7 @@ class _WorkoutHistoryScreenState extends State<WorkoutHistoryScreen> {
       body: Container(
         decoration: BoxDecoration(
           image: DecorationImage(
-            image: AssetImage('assets/images/background4.jpg'),
+            image: AssetImage('images/background4.jpg'),
             fit: BoxFit.cover,
           ),
         ),
@@ -168,7 +168,7 @@ class _WorkoutHistoryScreenState extends State<WorkoutHistoryScreen> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Image.asset(
-            'assets/images/empty_state.png',
+            'images/empty_state.png',
             width: 120,
             height: 120,
             color: Colors.grey[400],
@@ -266,8 +266,8 @@ class _WorkoutHistoryScreenState extends State<WorkoutHistoryScreen> {
                 children: [
                   Image.asset(
                     type.toLowerCase().contains('run')
-                        ? 'assets/images/Shoe.png'
-                        : 'assets/images/Dumbbell.png',
+                        ? 'images/Shoe.png'
+                        : 'images/Dumbbell.png',
                     width: 24,
                     height: 24,
                   ),

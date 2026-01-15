@@ -5,60 +5,60 @@ import '../Features/codia/codia_page.dart';
 import '../models/intensity_level.dart';
 
 final List<Map<String, dynamic>> weightComparisons = [
-  {"min": 0, "max": 200, "label": "a bear", "image": "assets/images/bear.png"},
+          {"min": 0, "max": 200, "label": "a bear", "image": "images/bear.png"},
   {
     "min": 200,
     "max": 500,
     "label": "a lion",
-    "image": "assets/images/lion.png"
+            "image": "images/lion.png"
   },
   {
     "min": 500,
     "max": 800,
     "label": "a horse",
-    "image": "assets/images/horse.png"
+            "image": "images/horse.png"
   },
   {
     "min": 800,
     "max": 1000,
     "label": "a school bus",
-    "image": "assets/images/school-bus.png"
+            "image": "images/school-bus.png"
   },
   {
     "min": 1000,
     "max": 1500,
     "label": "a rhino",
-    "image": "assets/images/rhino.png"
+            "image": "images/rhino.png"
   },
   {
     "min": 1500,
     "max": 2000,
     "label": "a whale",
-    "image": "assets/images/whale.png"
+            "image": "images/whale.png"
   },
   {
     "min": 2000,
     "max": 5000,
     "label": "an elephant",
-    "image": "assets/images/elephant.png"
+            "image": "images/elephant.png"
   },
   {
     "min": 5000,
     "max": 8000,
     "label": "a Porsche 911",
-    "image": "assets/images/porsche-911.png"
+            "image": "images/porsche-911.png"
   },
   {
     "min": 8000,
     "max": 20000,
     "label": "a grand piano",
-    "image": "assets/images/grand-piano.png"
+            "image": "images/grand-piano.png"
   },
   {
     "min": 20000,
     "max": 999999,
     "label": "a tank",
-    "image": "assets/images/tank.png"
+            "image": "images/tank.png"
   },
 ];
 
@@ -140,7 +140,7 @@ class _GoodJobState extends State<GoodJob> {
         return {"label": comp["label"], "image": comp["image"]};
       }
     }
-    return {"label": "something heavy!", "image": "assets/images/bear.png"};
+            return {"label": "something heavy!", "image": "images/bear.png"};
   }
 
   @override
@@ -155,7 +155,7 @@ class _GoodJobState extends State<GoodJob> {
           // Background image
           Positioned.fill(
             child: Image.asset(
-              'assets/images/background4.jpg',
+              'images/background4.jpg',
               fit: BoxFit.cover,
             ),
           ),
@@ -247,7 +247,7 @@ class _GoodJobState extends State<GoodJob> {
                                     ),
                                     child: Center(
                                       child: Image.asset(
-                                        'assets/images/profile.png',
+                                        'images/profile.png',
                                         width: 26,
                                         height: 26,
                                         fit: BoxFit.contain,

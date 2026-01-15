@@ -273,7 +273,7 @@ class _CustomExerciseCardOpenState extends State<CustomExerciseCardOpen>
                                   children: [
                                     // Intensity icon - exactly 43x43
                                     Image.asset(
-                                      'assets/images/intensity.png',
+                                      'images/intensity.png',
                                       width: 43.0,
                                       height: 43.0,
                                       color: Colors.black,
@@ -422,7 +422,7 @@ class _CustomExerciseCardOpenState extends State<CustomExerciseCardOpen>
                                 shape: BoxShape.circle,
                               ),
                               child: Image.asset(
-                                'assets/images/trashcan.png',
+                                'images/trashcan.png',
                                 width: 20,
                                 height: 20,
                                 color: Colors.red[600],
@@ -556,7 +556,7 @@ class _CustomExerciseCardOpenState extends State<CustomExerciseCardOpen>
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   Image.asset(
-                                    'assets/images/bulb.png',
+                                    'images/bulb.png',
                                     width: 43.0,
                                     height: 43.0,
                                     color: Colors.black,
@@ -919,7 +919,7 @@ class _CustomExerciseCardOpenState extends State<CustomExerciseCardOpen>
                     width: iconSize,
                     height: iconSize,
                     child: Image.asset(
-                      'assets/images/$iconAsset',
+                      'images/$iconAsset',
                       width: iconSize,
                       height: iconSize,
                       fit: BoxFit.contain,
@@ -998,7 +998,7 @@ class _CustomExerciseCardOpenState extends State<CustomExerciseCardOpen>
                     width: iconSize,
                     height: iconSize,
                     child: Image.asset(
-                      'assets/images/$iconAsset',
+                      'images/$iconAsset',
                       width: iconSize,
                       height: iconSize,
                       fit: BoxFit.contain,
@@ -1048,7 +1048,7 @@ class _CustomExerciseCardOpenState extends State<CustomExerciseCardOpen>
             // Background image
             Positioned.fill(
               child: Image.asset(
-                'assets/images/background4.jpg',
+                'images/background4.jpg',
                 fit: BoxFit.cover,
               ),
             ),
@@ -1127,7 +1127,7 @@ class _CustomExerciseCardOpenState extends State<CustomExerciseCardOpen>
                                     ),
                                     child: IconButton(
                                       icon: Image.asset(
-                                        'assets/images/share.png',
+                                        'images/share.png',
                                         width: 21.6,
                                         height: 21.6,
                                         color: Colors.black,
@@ -1152,7 +1152,7 @@ class _CustomExerciseCardOpenState extends State<CustomExerciseCardOpen>
                                     ),
                                     child: IconButton(
                                       icon: Image.asset(
-                                        'assets/images/more.png',
+                                        'images/more.png',
                                         width: 21.6,
                                         height: 21.6,
                                         color: Colors.black,
@@ -1213,8 +1213,8 @@ class _CustomExerciseCardOpenState extends State<CustomExerciseCardOpen>
                                                scale: _bookmarkScaleAnimation.value,
                                                child: Image.asset(
                                                  _isBookmarked
-                                                     ? 'assets/images/bookmarkfilled.png'
-                                                     : 'assets/images/bookmark.png',
+                                                     ? 'images/bookmarkfilled.png'
+                                                     : 'images/bookmark.png',
                                                  width: 24,
                                                  height: 24,
                                                  color: _isBookmarked
@@ -1324,7 +1324,7 @@ class _CustomExerciseCardOpenState extends State<CustomExerciseCardOpen>
                                                    BlendMode.srcIn,
                                                  ),
                                                  child: Image.asset(
-                                                   'assets/images/circle.png',
+                                                   'images/circle.png',
                                                    width: 130,
                                                    height: 130,
                                                    fit: BoxFit.contain,
@@ -1363,8 +1363,8 @@ class _CustomExerciseCardOpenState extends State<CustomExerciseCardOpen>
                                          Row(
                                            mainAxisAlignment: MainAxisAlignment.spaceAround,
                                            children: [
-                                             _buildMetricPill('Time', _time, Color(0xFFD7C1FF), 'assets/images/Stopwatch.png'), // Purple
-                                                                                           _buildMetricPill('Intensity', _intensity != null ? '${_intensity!.rank}/6' : '—/6', Color(0xFFFFD8B1), 'assets/images/intensity.png'), // Orange
+                                             _buildMetricPill('Time', _time, Color(0xFFD7C1FF), 'images/Stopwatch.png'), // Purple
+                                                                                           _buildMetricPill('Intensity', _intensity != null ? '${_intensity!.rank}/6' : '—/6', Color(0xFFFFD8B1), 'images/intensity.png'), // Orange
                                            ],
                                          ),
                                        ],
@@ -1423,8 +1423,8 @@ class _CustomExerciseCardOpenState extends State<CustomExerciseCardOpen>
                                                                scale: _likeScaleAnimation.value,
                                                                child: Image.asset(
                                                                  _isLiked
-                                                                     ? 'assets/images/likefilled.png'
-                                                                     : 'assets/images/like.png',
+                                                                     ? 'images/likefilled.png'
+                                                                     : 'images/like.png',
                                                                  width: 24,
                                                                  height: 24,
                                                                  color: Colors.black,
@@ -1469,7 +1469,7 @@ class _CustomExerciseCardOpenState extends State<CustomExerciseCardOpen>
                                                      mainAxisAlignment: MainAxisAlignment.center,
                                                      children: [
                                                        Image.asset(
-                                                         'assets/images/comment.png',
+                                                         'images/comment.png',
                                                          width: 24,
                                                          height: 24,
                                                          color: Colors.black,

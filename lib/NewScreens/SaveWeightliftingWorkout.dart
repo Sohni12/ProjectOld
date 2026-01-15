@@ -4,7 +4,7 @@ import 'package:image_picker/image_picker.dart';
 
 
 import '../WorkoutSession/WorkoutSessionProvider.dart';
-import '../Screens/WeightLifting.dart';
+import 'WeightLifting.dart';
 import '../NewScreens/GoodJob.dart';
 
 class SaveWeightliftingWorkout extends StatefulWidget {
@@ -83,9 +83,9 @@ class _SaveWeightliftingWorkoutState extends State<SaveWeightliftingWorkout> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _buildPrivacyOption('Public', 'assets/images/globe.png'),
-            _buildPrivacyOption('Private', 'assets/images/Lock.png'),
-            _buildPrivacyOption('Friends Only', 'assets/images/socialicon.png'),
+            _buildPrivacyOption('Public', 'images/globe.png'),
+            _buildPrivacyOption('Private', 'images/Lock.png'),
+            _buildPrivacyOption('Friends Only', 'images/socialicon.png'),
           ],
         ),
       ),
@@ -167,7 +167,7 @@ class _SaveWeightliftingWorkoutState extends State<SaveWeightliftingWorkout> {
                 child: Row(
                   children: [
                                          Image.asset(
-                       'assets/images/camera.png',
+                       'images/camera.png',
                        width: 24,
                        height: 24,
                        color: Colors.black,
@@ -202,7 +202,7 @@ class _SaveWeightliftingWorkoutState extends State<SaveWeightliftingWorkout> {
                 child: Row(
                   children: [
                                          Image.asset(
-                       'assets/images/addphoto.png',
+                       'images/addphoto.png',
                        width: 24,
                        height: 24,
                        color: Colors.black,
@@ -322,7 +322,7 @@ class _SaveWeightliftingWorkoutState extends State<SaveWeightliftingWorkout> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Image.asset(
-                                'assets/images/trashcan.png',
+                                'images/trashcan.png',
                                 width: 15,
                                 height: 15,
                                 color: Color(0xFFFF3B30),
@@ -368,7 +368,7 @@ class _SaveWeightliftingWorkoutState extends State<SaveWeightliftingWorkout> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Image.asset(
-                                'assets/images/CLOSEicon.png',
+                                'images/CLOSEicon.png',
                                 width: 15,
                                 height: 15,
                                 color: Color(0xFFBDBDBD),
@@ -466,7 +466,7 @@ class _SaveWeightliftingWorkoutState extends State<SaveWeightliftingWorkout> {
       body: Container(
         decoration: BoxDecoration(
           image: DecorationImage(
-            image: AssetImage('assets/images/background4.jpg'),
+            image: AssetImage('images/background4.jpg'),
             fit: BoxFit.cover,
           ),
         ),
@@ -741,7 +741,7 @@ class _SaveWeightliftingWorkoutState extends State<SaveWeightliftingWorkout> {
                                    child: Row(
                                      children: [
                                        Image.asset(
-                                         'assets/images/globe.png',
+                                         'images/globe.png',
                                          width: 20,
                                          height: 20,
                                          color: Colors.grey[600],
@@ -793,7 +793,7 @@ class _SaveWeightliftingWorkoutState extends State<SaveWeightliftingWorkout> {
                                          crossAxisAlignment: CrossAxisAlignment.center,
                                          children: [
                                            Image.asset(
-                                             'assets/images/AddPhoto.png',
+                                             'images/AddPhoto.png',
                                              width: 50,
                                              height: 50,
                                              color: Color(0xFF333333),
@@ -856,7 +856,7 @@ class _SaveWeightliftingWorkoutState extends State<SaveWeightliftingWorkout> {
                                                    mainAxisAlignment: MainAxisAlignment.center,
                                                    children: [
                                                      Image.asset(
-                                                       'assets/images/trashcan.png',
+                                                       'images/trashcan.png',
                                                        width: 20,
                                                        height: 20,
                                                        color: Color(0xFFFF4D4F),
@@ -938,7 +938,7 @@ class _SaveWeightliftingWorkoutState extends State<SaveWeightliftingWorkout> {
                                                    mainAxisSize: MainAxisSize.min,
                                                    children: [
                                                      Image.asset(
-                                                       'assets/images/finish.png',
+                                                       'images/finish.png',
                                                        width: 20,
                                                        height: 20,
                                                        color: Colors.white,

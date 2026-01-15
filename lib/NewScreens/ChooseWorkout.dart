@@ -3,10 +3,12 @@ import 'package:grouped_list/grouped_list.dart';
 import '../Features/codia/codia_page.dart';
 import 'LogRunning.dart';
 import 'LogDescribeExercise.dart';
-import '../Screens/WeightLifting.dart';
-import '../Widgets/WorkoutSessionBanner.dart';
+import 'WeightLifting.dart';
+import '../widgets/WorkoutSessionBanner.dart';
 import '../WorkoutSession/WorkoutSessionProvider.dart';
 import 'package:provider/provider.dart';
+
+const double kAppBottomNavHeight = 84.0;
 
 class ChooseWorkout extends StatefulWidget {
   const ChooseWorkout({Key? key}) : super(key: key);
@@ -20,7 +22,7 @@ class _ChooseWorkoutState extends State<ChooseWorkout> {
 
   @override
   Widget build(BuildContext context) {
-    final isBannerVisible = Provider.of<WorkoutSessionProvider>(context).isActive;
+    final isActive = context.watch<WorkoutSessionProvider>().isActive;
     return Scaffold(
       backgroundColor: Colors.white,
       body: Stack(
@@ -29,7 +31,7 @@ class _ChooseWorkoutState extends State<ChooseWorkout> {
           Container(
             decoration: BoxDecoration(
               image: DecorationImage(
-                image: AssetImage('assets/images/background4.jpg'),
+                image: AssetImage('images/background4.jpg'),
                 fit: BoxFit.cover,
               ),
             ),
@@ -76,7 +78,7 @@ class _ChooseWorkoutState extends State<ChooseWorkout> {
                         _buildWorkoutCard(
                           'Weight Lifting',
                           'Lift with machines or free weights',
-                          'assets/images/dumbbell.png',
+                          'images/dumbbell.png',
                           () {
                             Navigator.push(
                               context,
@@ -92,7 +94,7 @@ class _ChooseWorkoutState extends State<ChooseWorkout> {
                         _buildWorkoutCard(
                           'Running',
                           'Track your runs, jogs, sprints etc',
-                          'assets/images/Shoe.png',
+                          'images/Shoe.png',
                           () {
                             Navigator.push(
                               context,
@@ -126,53 +128,66 @@ class _ChooseWorkoutState extends State<ChooseWorkout> {
               ],
             ),
           ),
-          if (isBannerVisible)
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 90.0 - 0.5, // align exactly with nav bar, account for divider
-              child: WorkoutSessionBanner(),
-            ),
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            height: 90,
-            child: Container(
-              decoration: BoxDecoration(
-                color: Colors.white,
-                boxShadow: isBannerVisible ? [] : [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.1),
-                    blurRadius: 10,
-                    offset: Offset(0, -2),
-                  ),
-                ],
-              ),
-              child: Padding(
-                padding: const EdgeInsets.only(top: 0),
-                child: Transform.translate(
-                  offset: Offset(0, -5),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      _buildNavItem('Home', 'assets/images/home.png',
-                          _selectedIndex == 0, 0),
-                      _buildNavItem('Social', 'assets/images/socialicon.png',
-                          _selectedIndex == 1, 1),
-                      _buildNavItem('Nutrition', 'assets/images/nutrition.png',
-                          _selectedIndex == 2, 2),
-                      _buildNavItem('Workout', 'assets/images/dumbbell.png',
-                          _selectedIndex == 3, 3),
-                      _buildNavItem('Profile', 'assets/images/profile.png',
-                          _selectedIndex == 4, 4),
+          // Banner is mounted via bottomSheet only
+        ],
+      ),
+      bottomNavigationBar: Builder(
+        builder: (context) {
+          final hasActive = context.select<WorkoutSessionProvider, bool>((p) => p.isActive);
+          return Container(
+            height: kAppBottomNavHeight,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              boxShadow: hasActive
+                  ? const []
+                  : [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.1),
+                        blurRadius: 10,
+                        offset: Offset(0, -2),
+                      ),
                     ],
-                  ),
+              // Do not add a top border when hasActive is true
+            ),
+            child: Padding(
+              padding: const EdgeInsets.only(top: 0),
+              child: Transform.translate(
+                offset: Offset(0, -5),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    _buildNavItem('Home', 'assets/images/home.png', _selectedIndex == 0, 0),
+                    _buildNavItem('Social', 'assets/images/socialicon.png', _selectedIndex == 1, 1),
+                    _buildNavItem('Nutrition', 'assets/images/nutrition.png', _selectedIndex == 2, 2),
+                    _buildNavItem('Workout', 'assets/images/dumbbell.png', _selectedIndex == 3, 3),
+                    _buildNavItem('Profile', 'assets/images/profile.png', _selectedIndex == 4, 4),
+                  ],
                 ),
               ),
             ),
-          ),
-        ],
+          );
+        },
+      ),
+      bottomSheet: Consumer<WorkoutSessionProvider>(
+        builder: (context, session, _) {
+          if (!session.isActive) return const SizedBox.shrink();
+          return SafeArea(
+            top: false,
+            bottom: false,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: const [
+                WorkoutSessionBanner(disableInnerCard: true),
+                SizedBox(
+                  height: 0.5,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(color: Color(0x1A000000)),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }
@@ -217,8 +232,8 @@ class _ChooseWorkoutState extends State<ChooseWorkout> {
                   child: Center(
                     child: Image.asset(
                       iconPath,
-                      width: title == 'More' ? 28 : 32,
-                      height: title == 'More' ? 28 : 32,
+                      width: 32,
+                      height: 32,
                       color: Colors.black87,
                     ),
                   ),

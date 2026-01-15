@@ -889,11 +889,11 @@ class _SnapFoodState extends State<SnapFood> {
                   children: [
                     // Scan Food button
                     _buildActionButton(
-                        'Scan Food', 'assets/images/foodscan.png'),
+                        'Scan Food', 'images/foodscan.png'),
 
                     // Scan Code button
                     _buildActionButton(
-                        'Scan Code', 'assets/images/qrcodescan.png'),
+                        'Scan Code', 'images/qrcodescan.png'),
 
                     // Add Photo button
                     _buildActionButton(
@@ -919,7 +919,7 @@ class _SnapFoodState extends State<SnapFood> {
                       width: 40,
                       height: 40,
                       child: Image.asset(
-                        'assets/images/flashwhite.png',
+                        'images/flashwhite.png',
                         width: 37,
                         height: 37,
                         fit: BoxFit.contain,
@@ -1102,7 +1102,7 @@ class _SnapFoodState extends State<SnapFood> {
     // Default placeholder for all other cases
     else {
       // Use AssetImage which is efficiently cached
-      return const AssetImage('assets/images/placeholder.png');
+              return const AssetImage('images/placeholder.png');
     }
   }
 
@@ -1444,7 +1444,7 @@ class _SnapFoodState extends State<SnapFood> {
         imageBytes,
         quality: 70,
         targetWidth: 800,
-        targetSizeBytes: 716800, // 700KB target
+        
       );
 
       // silent

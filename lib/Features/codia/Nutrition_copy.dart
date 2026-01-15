@@ -19,7 +19,7 @@ class _CodiaPage extends State<CodiaPage> {
       body: Container(
         decoration: BoxDecoration(
           image: DecorationImage(
-            image: AssetImage('assets/images/background4.jpg'),
+            image: AssetImage('images/background4.jpg'),
             fit: BoxFit.cover,
           ),
         ),
@@ -451,7 +451,7 @@ class _CodiaPage extends State<CodiaPage> {
                                   Padding(
                                     padding: const EdgeInsets.only(left: 4),
                                     child: Image.asset(
-                                      'assets/images/questionmark.png',
+                                      'images/questionmark.png',
                                       width: 15,
                                       height: 15,
                                     ),

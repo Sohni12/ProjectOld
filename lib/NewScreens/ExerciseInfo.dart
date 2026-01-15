@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../Screens/WeightLifting.dart';
+import 'WeightLifting.dart';
 import 'AddExercise.dart';
 import 'package:fl_chart/fl_chart.dart';
 import '../WorkoutSession/WeightLiftingActive.dart';
@@ -194,7 +194,7 @@ class _ExerciseInfoState extends State<ExerciseInfo> {
       body: Container(
         decoration: BoxDecoration(
           image: DecorationImage(
-            image: AssetImage('assets/images/background4.jpg'),
+            image: AssetImage('images/background4.jpg'),
             fit: BoxFit.cover,
           ),
         ),
@@ -266,7 +266,7 @@ class _ExerciseInfoState extends State<ExerciseInfo> {
                         ),
                         child: Center(
                           child: Image.asset(
-                            'assets/images/dumbbell.png',
+                            'images/dumbbell.png',
                             width: 24,
                             height: 24,
                             color: Colors.grey[700],
@@ -307,7 +307,7 @@ class _ExerciseInfoState extends State<ExerciseInfo> {
                       GestureDetector(
                         onTap: _toggleFavorite,
                         child: Image.asset(
-                          isFavorite ? 'assets/images/bookmarkfilled.png' : 'assets/images/bookmark.png',
+                          isFavorite ? 'images/bookmarkfilled.png' : 'images/bookmark.png',
                           width: 20,
                           height: 20,
                           color: isFavorite ? Color(0xFFFFC300) : Colors.black,

@@ -61,7 +61,7 @@ class _LogDescribeExerciseState extends State<LogDescribeExercise> {
       body: Container(
         decoration: BoxDecoration(
           image: DecorationImage(
-            image: AssetImage('assets/images/background4.jpg'),
+            image: AssetImage('images/background4.jpg'),
             fit: BoxFit.cover,
           ),
         ),
@@ -202,7 +202,7 @@ class _LogDescribeExerciseState extends State<LogDescribeExercise> {
                                 child: Row(
                                   children: [
                                     Image.asset(
-                                      'assets/images/Distance.png',
+                                      'images/Distance.png',
                                       width: 24,
                                       height: 24,
                                       color: !showIntensity ? Colors.black : Colors.grey,
@@ -229,7 +229,7 @@ class _LogDescribeExerciseState extends State<LogDescribeExercise> {
                                 child: Row(
                                   children: [
                                     Image.asset(
-                                      'assets/images/intensity.png',
+                                      'images/intensity.png',
                                       width: 24,
                                       height: 24,
                                       color: showIntensity ? Colors.black : Colors.grey,
@@ -410,7 +410,7 @@ class _LogDescribeExerciseState extends State<LogDescribeExercise> {
                           Row(
                             children: [
                               Image.asset(
-                                'assets/images/timeicon.png',
+                                'images/timeicon.png',
                                 width: 24,
                                 height: 24,
                               ),

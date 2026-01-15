@@ -354,7 +354,7 @@ class _GymCardOpenState extends State<GymCardOpen>
                             Positioned(
                               left: 70,
                               child: Image.asset(
-                                'assets/images/trashcan.png',
+                                'images/trashcan.png',
                                 width: 20,
                                 height: 20,
                                 color: Color(0xFFE97372),
@@ -408,7 +408,7 @@ class _GymCardOpenState extends State<GymCardOpen>
                             Positioned(
                               left: 70,
                               child: Image.asset(
-                                'assets/images/closeicon.png',
+                                'images/closeicon.png',
                                 width: 18,
                                 height: 18,
                               ),
@@ -518,7 +518,7 @@ class _GymCardOpenState extends State<GymCardOpen>
             mainAxisSize: MainAxisSize.min,
             children: [
               _buildPrivacyOption(
-                  'Private', 'assets/images/Lock.png', _selectedPrivacy,
+                  'Private', 'images/Lock.png', _selectedPrivacy,
                   (value) {
                 setModalState(() => _selectedPrivacy = value);
                 setState(() {
@@ -528,7 +528,7 @@ class _GymCardOpenState extends State<GymCardOpen>
                 Navigator.pop(context);
               }),
               _buildPrivacyOption('Friends Only',
-                  'assets/images/socialicon.png', _selectedPrivacy, (value) {
+                  'images/socialicon.png', _selectedPrivacy, (value) {
                 setModalState(() => _selectedPrivacy = value);
                 setState(() {
                   _privacyStatus = value;
@@ -537,7 +537,7 @@ class _GymCardOpenState extends State<GymCardOpen>
                 Navigator.pop(context);
               }),
               _buildPrivacyOption(
-                  'Public', 'assets/images/globe.png', _selectedPrivacy,
+                  'Public', 'images/globe.png', _selectedPrivacy,
                   (value) {
                 setModalState(() => _selectedPrivacy = value);
                 setState(() {
@@ -620,7 +620,7 @@ class _GymCardOpenState extends State<GymCardOpen>
             // Background image
             Positioned.fill(
               child: Image.asset(
-                'assets/images/background4.jpg',
+                'images/background4.jpg',
                 fit: BoxFit.cover,
               ),
             ),
@@ -649,7 +649,7 @@ class _GymCardOpenState extends State<GymCardOpen>
                           // Dumbbell icon - centered like the meal image in FoodCardOpen
                           Center(
                             child: Image.asset(
-                              'assets/images/dumbbell.png',
+                              'images/dumbbell.png',
                               width: 120,
                               height: 120,
                               color: Colors.black,
@@ -699,7 +699,7 @@ class _GymCardOpenState extends State<GymCardOpen>
                                     ),
                                     child: IconButton(
                                       icon: Image.asset(
-                                        'assets/images/share.png',
+                                        'images/share.png',
                                         width: 21.6,
                                         height: 21.6,
                                         color: Colors.black,
@@ -724,7 +724,7 @@ class _GymCardOpenState extends State<GymCardOpen>
                                     ),
                                     child: IconButton(
                                       icon: Image.asset(
-                                        'assets/images/more.png',
+                                        'images/more.png',
                                         width: 21.6,
                                         height: 21.6,
                                         color: Colors.black,

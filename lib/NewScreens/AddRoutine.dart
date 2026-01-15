@@ -25,7 +25,7 @@ class _AddRoutineState extends State<AddRoutine> {
         Container(
           decoration: BoxDecoration(
             image: DecorationImage(
-              image: AssetImage('assets/images/background4.jpg'),
+              image: AssetImage('images/background4.jpg'),
               fit: BoxFit.cover,
             ),
           ),
@@ -115,7 +115,7 @@ class _AddRoutineState extends State<AddRoutine> {
                         children: [
                           // Dumbbell Icon
                           Image.asset(
-                            'assets/images/dumbbell.png',
+                            'images/dumbbell.png',
                             width: 48,
                             height: 48,
                             fit: BoxFit.contain,
@@ -218,7 +218,7 @@ class _AddRoutineState extends State<AddRoutine> {
                                         mainAxisAlignment: MainAxisAlignment.center,
                                         children: [
                                           Image.asset(
-                                            'assets/images/trashcan.png',
+                                            'images/trashcan.png',
                                             width: 20,
                                             height: 20,
                                             color: Color(0xFFFF3B30),

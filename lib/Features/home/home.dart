@@ -441,7 +441,7 @@ class HomeContent extends StatelessWidget {
                     ClipRRect(
                       borderRadius: BorderRadius.circular(12),
                       child: Image.asset(
-                        'assets/images/carrot.png',
+                        'images/carrot.png',
                         width: 80,
                         height: 80,
                         fit: BoxFit.cover,
@@ -544,7 +544,7 @@ class HomeContent extends StatelessWidget {
                     ClipRRect(
                       borderRadius: BorderRadius.circular(12),
                       child: Image.asset(
-                        'assets/images/cake.png',
+                        'images/cake.png',
                         width: 80,
                         height: 80,
                         fit: BoxFit.cover,

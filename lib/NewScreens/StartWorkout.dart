@@ -3,7 +3,7 @@ import 'AddExercise.dart';
 import '../WorkoutSession/WeightLiftingActive.dart';
 import 'package:provider/provider.dart';
 import '../WorkoutSession/WorkoutSessionProvider.dart';
-import '../Screens/WeightLifting.dart';
+import 'WeightLifting.dart';
 
 class StartWorkoutScreen extends StatelessWidget {
   const StartWorkoutScreen({Key? key}) : super(key: key);
@@ -16,7 +16,7 @@ class StartWorkoutScreen extends StatelessWidget {
         Container(
           decoration: BoxDecoration(
             image: DecorationImage(
-              image: AssetImage('assets/images/background4.jpg'),
+              image: AssetImage('images/background4.jpg'),
               fit: BoxFit.cover,
             ),
           ),
@@ -97,7 +97,7 @@ class StartWorkoutScreen extends StatelessWidget {
                       SizedBox(height: 40),
                       // Dumbbell Icon
                       Image.asset(
-                        'assets/images/dumbbell.png',
+                        'images/dumbbell.png',
                         width: 48,
                         height: 48,
                         fit: BoxFit.contain,
@@ -293,7 +293,7 @@ class StartWorkoutScreen extends StatelessWidget {
                                       mainAxisAlignment: MainAxisAlignment.center,
                                       children: [
                                         Image.asset(
-                                          'assets/images/trashcan.png',
+                                          'images/trashcan.png',
                                           width: 20,
                                           height: 20,
                                           color: Color(0xFFFF3B30),

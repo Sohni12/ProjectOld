@@ -104,9 +104,14 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Gym App',
       navigatorObservers: [nutrition.routeObserver],
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.black),
-        useMaterial3: true,
+              theme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(seedColor: Colors.black),
+          useMaterial3: true,
+          bottomSheetTheme: const BottomSheetThemeData(
+            elevation: 0,
+            shadowColor: Colors.transparent,
+            surfaceTintColor: Colors.transparent,
+          ),
         textTheme: TextTheme(
           bodyLarge:
               TextStyle(color: Colors.black, decoration: TextDecoration.none),
